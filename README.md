@@ -18,8 +18,9 @@ make test
 ### Documentation (`docs/`)
 - **`CLAUDE.md`** - AI development guide (entry point for Claude Code)
 - **`conventions.md`** - code patterns, import rules
+- **`process-<id>.md`** - the process this repo runs, imported by `CLAUDE.md` § Process; replace or switch it off there
 - **`idea.md` / `vision.md`** - project context templates
-- **`adr/ADR-TS-SXX`** - STARTER ADRs, provided by the starter (repo structure, TypeScript setup, feature structure, pure service modules, dependency injection)
+- **`adr/ADR-TS-SXX`** - STARTER ADRs, provided by the starter (repo structure, TypeScript setup, feature structure, versions and upgrades, dependency injection, pure service modules, release procedure)
 - **Feature templates** - Spec and task log templates
 
 ### Server app (`server/`)

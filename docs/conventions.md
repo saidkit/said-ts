@@ -325,7 +325,6 @@ export type CreateOrderInput = z.infer<typeof createOrderSchema>;
 - **No `any`** - use `unknown` and narrow.
 - **No `../../` across features** - use `@/`.
 - **No root-level dump-all `types.ts`** - types belong in the owning feature.
-- **No commits without explicit user request.**
 
 ---
 

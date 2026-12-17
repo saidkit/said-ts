@@ -19,13 +19,13 @@ describe("Config", () => {
       expect(typeof config.PORT).toBe("number");
     } finally {
       if (prev !== undefined) process.env.PORT = prev;
-      else delete process.env.PORT;
+      else Reflect.deleteProperty(process.env, "PORT");
     }
   });
 
   it("NODE_ENV defaults to development when not set", () => {
     const prev = process.env.NODE_ENV;
-    delete process.env.NODE_ENV;
+    Reflect.deleteProperty(process.env, "NODE_ENV");
     try {
       const config = loadConfig();
       expect(config.NODE_ENV).toBe("development");

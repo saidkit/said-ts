@@ -1,11 +1,11 @@
+import { loadConfig } from "@config/config.js";
+import { HealthCheckInputSchema } from "@features/health/health.schema.js";
+import { HealthService } from "@features/health/health.service.js";
+import { createHealthTools } from "@features/health/health.tools.js";
+import { createPrismaClient } from "@lib/prisma.js";
 // MCP composition root — register tools here
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { loadConfig } from "@config/config.js";
-import { createPrismaClient } from "@lib/prisma.js";
-import { HealthService } from "@features/health/health.service.js";
-import { createHealthTools } from "@features/health/health.tools.js";
-import { HealthCheckInputSchema } from "@features/health/health.schema.js";
 
 const config = loadConfig();
 const prisma = createPrismaClient(config);

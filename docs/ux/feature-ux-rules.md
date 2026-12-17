@@ -73,7 +73,7 @@ ordering is implementer judgment.
 - **R-MCP-05** — Tool naming: `<namespace|feature>_<action>` (a server-namespace or feature prefix + the action), so tool names stay collision-free and self-describing.
   - applies-to: every registered tool
 - **R-MCP-06** — Surface-agnostic core: the MCP tools are a thin adapter over the shared service + schema — no business logic in `<feature>.tools.ts`; the service is the one source of behaviour (the same rule the HTTP layer obeys).
-  - applies-to: every feature (service · Web module · MCP tools)
+  - applies-to: every feature (service, Web module, MCP tools)
 - **R-MCP-07** — Deterministic recompute: a `bun test` suite exercises ≥1 tool (a `*.tools.test.ts` asserting the `ok()` envelope), so the mcp reviewer's `make test` recompute re-derives a real verdict rather than a nominal pass.
   - applies-to: the feature test suite
 - **R-MCP-08** — Idempotency (mutating tools): a mutating tool (create / update / delete) guards duplicate application — a duplicate-id / already-exists check returns a domain error (`err()`), never a second write. A read-only query tool is idempotent by nature and needs no guard.

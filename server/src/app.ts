@@ -1,17 +1,17 @@
-// Web composition root — all DI wiring happens here
-import type { PrismaClient } from "@prisma/client";
-import { Hono } from "hono";
-import { cors } from "hono/cors";
 import { type Config, loadConfig } from "@config/config.js";
-import { type Logger, createLogger } from "@lib/logger.js";
-import { createPrismaClient } from "@lib/prisma.js";
-import { bearerAuth } from "./middleware/auth.js";
-import { createErrorHandler } from "./middleware/error-handler.js";
-import { requestLogger } from "./middleware/request-logger.js";
 import { createHealthModule } from "@features/health/health.module.js";
 import { HealthService } from "@features/health/health.service.js";
 import { createUsersModule } from "@features/users/users.module.js";
 import { UsersService } from "@features/users/users.service.js";
+import { type Logger, createLogger } from "@lib/logger.js";
+import { createPrismaClient } from "@lib/prisma.js";
+// Web composition root — all DI wiring happens here
+import type { PrismaClient } from "@prisma/client";
+import { Hono } from "hono";
+import { cors } from "hono/cors";
+import { bearerAuth } from "./middleware/auth.js";
+import { createErrorHandler } from "./middleware/error-handler.js";
+import { requestLogger } from "./middleware/request-logger.js";
 
 export interface AppDeps {
   config: Config;

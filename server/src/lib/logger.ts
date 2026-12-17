@@ -1,6 +1,6 @@
+import type { Config } from "@config/config.js";
 // Structured logger factory (Pino)
 import pino from "pino";
-import type { Config } from "@config/config.js";
 
 export type Logger = pino.Logger;
 

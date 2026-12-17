@@ -1,7 +1,7 @@
-// Bearer token auth middleware (JWT)
-import type { MiddlewareHandler } from "hono";
 import { type TokenPayload, verifyToken } from "@lib/auth.js";
 import { AppError } from "@lib/errors.js";
+// Bearer token auth middleware (JWT)
+import type { MiddlewareHandler } from "hono";
 
 declare module "hono" {
   interface ContextVariableMap {

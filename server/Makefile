@@ -1,4 +1,4 @@
-.PHONY: help setup dev dev-web start build test format lint check typecheck clean \
+.PHONY: help setup dev dev-web start build test test-one format lint check typecheck clean \
        db-generate db-push db-migrate db-seed db-studio \
        docker-build docker-dev docker-down pre-commit
 
@@ -26,6 +26,10 @@ build: ## Build for production
 
 test: ## Run all tests
 	bun test
+
+test-one: ## Re-run the tests matching K=<bun test -t pattern>; nothing matched is a failure
+	@test -n "$(K)" || { echo "usage: make test-one K=<bun test -t pattern>"; exit 1; }
+	bun test -t "$(K)"
 
 format: ## Format code with Biome
 	bun run format

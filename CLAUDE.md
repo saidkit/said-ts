@@ -1,12 +1,11 @@
 # Claude.md - SAID-ts Development Guide
 
 ## Lane
-
-Single lane — this project is one lane. Every path below is relative to this lane's root.
+SAID lane definition. Every path below is relative to this lane's root.
 
 - SAID.lane:         said-ts
 - SAID.version:      said@0.28.0
-- SAID.starter:      said-ts@0.3.0
+- SAID.starter:      said-ts@0.4.0
 - SAID.docs-root:    docs/
 - SAID.mounts:       [server/]
 - SAID.feature-spec: docs/features/<id>.md
@@ -18,8 +17,6 @@ Single lane — this project is one lane. Every path below is relative to this l
 - SAID.reviewers:    [api-schema]
 - SAID.commands:     cd server && make pre-commit
 - SAID.profile:      code
-
-A **lane** is a tree that owns a full SAID cycle. Single-lane work is `said!`; `flow!` is for a feature spanning **two or more task logs**. A stacked layer (e.g. a frontend SPA in a sibling directory) is a separate lane with its own `CLAUDE.md`.
 
 ## Project Overview
 **Project**: SAID-ts - Structured AI Delivery for TypeScript
@@ -60,7 +57,6 @@ Start with **this file only**. Then load deeper context by task - see **Implemen
 | DI: deps, mocks, stubs                      | `docs/adr/ADR-TS-S05-dependency-injection.md`     |
 | Coding conventions (how-to, code patterns)  | `docs/conventions.md`                             |
 | Architecture overview                       | `docs/vision.md`                                  |
-| Feature spec template                       | `docs/features/template.md`                       |
 
 ## Context Loading Strategy
 
@@ -71,8 +67,6 @@ When this starter is stacked under a root orchestrator, the root owns progressiv
 
 **2. Add by task type:**
 - Code review / understanding → `docs/conventions.md`
-- Feature development → `docs/conventions.md` + `docs/features/FEAT-XXX-name.md`
-- New feature → `docs/conventions.md` + `ADR-TS-S03` + `docs/features/template.md`
 - Architecture → `docs/vision.md` + `docs/idea.md` + `docs/adr/`
 
 **3. Load implementation files (only when editing):**
@@ -80,24 +74,18 @@ When this starter is stacked under a root orchestrator, the root owns progressiv
 - Infrastructure → `server/src/lib/` + `server/src/middleware/`
 
 ## File Structure
-```
-docs/
-├── idea.md                  # Business context (why)
-├── vision.md                # Technical architecture (what)
-├── conventions.md           # Code patterns (how)
-├── features/
-│   ├── README.md            # Feature structure reference
-│   ├── template.md          # Feature template
-│   └── FEAT-XXX-name.md     # Feature specs
-└── adr/
-    └── ADR-TS-XXX-topic.md  # Architecture decisions
-```
+- `docs/`
+  - `idea.md` - business context (why)
+  - `vision.md` - technical architecture (what)
+  - `conventions.md` - code patterns (how)
+  - `process-<id>.md` - the process this repo runs, imported by `CLAUDE.md` § Process
+  - `features/` - the process's specs, task logs and templates (§ Process): read `README.md` for structure reference
+  - `adr/ADR-TS-XXX-topic.md` - architecture decisions
 
 ## Navigation Map
 
 | Type              | Location                         | Load When                             |
 |-------------------|----------------------------------|---------------------------------------|
-| Feature specs     | `docs/features/FEAT-XXX-name.md` | working on that feature               |
 | Feature code      | `server/src/features/<name>/`    | building a feature                  |
 | Infrastructure    | `server/src/lib/`                | editing shared libraries              |
 | Configuration     | `server/src/config/`             | editing config resolution             |
@@ -113,38 +101,18 @@ All commands run from `server/` directory:
 ```bash
 cd server && make dev            # Start dev server (Web) or MCP server
 cd server && make test           # Run all tests
+cd server && make test-one K=<expr>  # Re-run the matching tests (bun test -t); nothing matched fails
 cd server && make format         # Format code (Biome)
 cd server && make lint           # Lint code (Biome)
 cd server && make typecheck      # Type-check (tsc --noEmit, catches deprecations)
 cd server && make db-studio      # Storage DB layer: Open Prisma Studio
 ```
 
-## Workflow Process
-1. **Analyze** - Understand the task (load minimal context)
-2. **Plan** - Propose implementation (add relevant context)
-3. **Wait** - Get approval before coding
-4. **Implement** - Follow `docs/conventions.md`
-5. **Test** - Verify functionality
-6. **Update** - Update feature progress
-7. **Commit** - Save to branch (only when asked)
-
-## SAID workflow - the `said:` plugin
-This template is the **context spine** (`docs/conventions.md`, `docs/adr/`, `docs/features/`, `docs/wokring/`); the **`said:` plugin** drives the phases *over* that spine. Each command reads/writes the specific part of the context - invoke the phase you're in.
-
-- **Triage** (find where a bug/behavior lives) → `/said:triage`
-- **Scope** → `/said:scope-refine` (from a handoff / current branch) or `/said:scope-grill` (ideate a thin idea) → writes `docs/working/<feature>/scope.md`
-- **Spec TOC** → `/said:uxtoc` (descriptive outline of a UX spec, for fast iteration)
-- **Act** -> `/said:architect` the spec + task log, `/said:add-task` for new tasks mid-flight; then `/said:impl` (drive a task `Todo -> Done` under TDD), `/said:review-ux` (per-task UX gate for web/UI)
-- **Inspect** -> `/said:review-feature` (the sources read against the build), then `/said:review-qa` (quality gates + `### Fix` integrity), then `/said:accept` (acceptance-criteria contract)
-- **Debrief** → `/said:debrief` (feature retro; backport lessons into `docs/adr/` + `docs/conventions.md`)
-
-The **Workflow Process** above is the lightweight per-change loop; the `said:` phases are the full feature lifecycle. Both land in the same spine.
-
 ## Significant ADRs (skill-referenced)
 
-The `said:` skills refer to STARTER ADRs by descriptive shortname so the skill text stays project-agnostic. This table binds shortname → this lane's concrete ADR file. Update when a referenced ADR is renamed or renumbered.
+This table binds SAID STARTER ADRs shortnames -> this lane's concrete ADR file
 
-| Skill shortname | This project's ADR file | Consumed by |
+| SAID shortname | This project's ADR file | Consumed by |
 |---|---|---|
 | feature-structure-ADR | `docs/adr/ADR-TS-S03-feature-structure.md` | `/said:impl` |
 | service-adapter-ADR | `docs/adr/ADR-TS-S05-dependency-injection.md` | `/said:impl` |
@@ -163,25 +131,13 @@ A task's `Refs:` line may cite either the shortname or the ADR path — `/said:r
 
 ## Claude Code Reminders
 - **Before each implementation step, re-read `## Earned rules` and name the ids you apply.**
+- **Before starting a unit of work (feature, task)**, re-read the process rules (`## Process rules` of the imported process).
 - **Context Management**: Start with this guide only, add incrementally
 - **File Loading**: Only load files you're actively editing
-- **Quality Gates**: Always run `cd server && make format && make typecheck` before marking complete
-- **Commit Policy**: NEVER commit without explicit user request
+- **Quality Gates**: Always run `cd server && make pre-commit` before marking complete
 - **Read First**: Always read files before editing them
 - **Diagrams**: Use Mermaid or nested outlines - NEVER ASCII art/pseudographics
 - **Markdown**: one line per paragraph; bullets one line each; no hard-wrap; prefer lists over tables - use tables only when necessary
-
-## Task Log Rules (FEAT-XXX.tasks.md)
-**CRITICAL: Task logs are append-only historical records.** Authoring discipline + close-of-task review live in `docs/features/template-tasks.md` - canonical source. Read it before writing or closing any task entry.
-
-Critical rules (full set in template-tasks.md):
-- **NEVER overwrite or strip detail** from existing entries
-- **New tasks get new IDs** appended at the end (no mid-task amendments)
-- **`### Fix` = one verification line** + optional one-liners (spec edits, working artifacts) - never `**Files added:**` blocks; files are derivable from `git log --name-only`
-- **When updating status**: change only `Status:` line; add/update `### Fix`, optionally `### Deviations` and `### Gotchas`. You may add `### Implementation` section to save implementation nuances or lessons learned.
-- **When adding new tasks**: Append new `## FEATXX-TS-NN` sections at the end. Never reorganize or renumber existing tasks.
-- **Fix sections**: Document what was actually done, including deviations from the approach, bugs found, and outcomes. This is the implementation record.
-- **Keep all detail**: Source file lists, line counts, adaptation notes, decisions, trade-offs - all of this is historical context that future sessions need to understand why things were done a certain way.
 
 ## Documentation Rules
 IMPORTANT: NEVER use ASCII/Unicode box-drawing characters for diagrams.
@@ -196,7 +152,6 @@ Before marking complete:
 - [ ] `make lint` clean - R-GATE-LINT
 - [ ] `make format` clean - R-GATE-FORMAT
 - [ ] `make build` succeeds - R-GATE-BUILD
-- [ ] Feature / task log updated
 - [ ] No merge conflicts
 
 ---
@@ -205,14 +160,24 @@ Before marking complete:
 
 ---
 
-## Earned rules (full context in linked ADR)
+## Earned rules
+Full context in linked ADR or files:
 - **R-TS-01** — Dependency injection: all dependencies flow through the composition root (entry-point file) → docs/adr/ADR-TS-S05-dependency-injection.md
 - **R-TS-02** — Services receive dependencies via constructor injection; modules are factory functions → docs/adr/ADR-TS-S05-dependency-injection.md
 - **R-TS-03** — Never import singletons directly — always pass through the composition root → docs/adr/ADR-TS-S05-dependency-injection.md
 - **R-TS-04** — Web layer: composition root is `app.ts` via `createApp()` → docs/adr/ADR-TS-S05-dependency-injection.md
 - **R-TS-05** — MCP layer: composition root is `index.ts`, where services are created and tools registered → docs/adr/ADR-TS-S05-dependency-injection.md
+- **R-RELEASE-01** — Releases of this repo follow its release ADR → docs/adr/ADR-TS-S07-release-procedure.md
+- **R-COMMIT-01** — Commits follow the process's rule R-PROCESS-COMMIT → CLAUDE.md#process
 
+## Process
+The process this repo runs (how work is planned, built, checked and closed) is the file imported below.
+<!--To change the process, write `docs/process-<id>.md` and import it instead; to switch the process off, comment out the import (`ADR-TS-S01` § The process is a file the instructions import). -->
+<!--TODO: @docs/process-<id>.md-->
 
 <!-- PROJECT-SPECIFIC SECTION - intentionally empty in the said-ts starter.
      A consuming app appends its Route Map / Data model / Key Files here
      (Model A: one file = template + project section). -->
+
+## Hard constraints
+<!-- Custom standing directives for this project, one line each (for example "never run a test against the developer's own database"). They bind every session, agent and process; a broken one is a P0 in any review. Empty until the project defines one. -->

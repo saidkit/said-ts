@@ -15,6 +15,7 @@ All ADRs here are **STARTER ADRs** (`ADR-TS-S0x`) - cross-cutting decisions
 | ADR-TS-S04-versions-and-upgrades   | Stamp or read the starter's release; walk its upgrade playbooks |
 | ADR-TS-S05-dependency-injection     | Wire cross-feature deps, test with mocks      |
 | ADR-TS-S06-pure-service-modules     | Wrap an external API (Stripe, S3, etc.)       |
+| ADR-TS-S07-release-procedure        | Release this repo: tag, landing branch, push, done |
 
 ## Index
 
@@ -26,6 +27,7 @@ All ADRs here are **STARTER ADRs** (`ADR-TS-S0x`) - cross-cutting decisions
 | ADR-TS-S04 | Versions and upgrades        |
 | ADR-TS-S05 | Dependency injection         |
 | ADR-TS-S06 | Pure service modules         |
+| ADR-TS-S07 | Release procedure            |
 
 ## Naming
 

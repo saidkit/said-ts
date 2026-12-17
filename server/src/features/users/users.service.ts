@@ -1,6 +1,6 @@
+import { AppError } from "@lib/errors.js";
 // Users feature — business logic (CRUD)
 import type { PrismaClient } from "@prisma/client";
-import { AppError } from "@lib/errors.js";
 import type { CreateUserInput } from "./users.schema.js";
 
 export class UsersService {

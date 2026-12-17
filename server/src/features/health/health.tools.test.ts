@@ -4,9 +4,9 @@
 // real MCP verdict (the mcp-surface Checker's recompute is nominal without it).
 import { describe, expect, it } from "bun:test";
 import { loadConfig } from "@config/config.js";
-import { createPrismaClient } from "@lib/prisma.js";
 import { HealthService } from "@features/health/health.service.js";
 import { createHealthTools } from "@features/health/health.tools.js";
+import { createPrismaClient } from "@lib/prisma.js";
 
 describe("Health MCP tool", () => {
   it("health_check returns the ok() McpToolResult envelope with the service payload", async () => {
